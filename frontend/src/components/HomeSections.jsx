@@ -1,4 +1,8 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import Icon from './Icon.jsx'
+import { BusinessHours, ContactMethods, OfficeAddress } from './ContactDetails.jsx'
+import { industries, projects } from '../data/homepageData.js'
 
 const services = [
   { icon: 'code', title: 'Software Development', text: 'Purpose-built software designed around your workflows, goals, and future growth.' },
@@ -15,21 +19,6 @@ const benefits = [
   ['Customer-centric approach', 'Your people, priorities, and outcomes guide how we shape each solution.'],
   ['Innovative thinking', 'We explore modern tools and approaches to solve real business challenges.'],
   ['Reliable support', 'A committed partner to help your solutions keep moving forward.'],
-]
-
-const industries = [
-  { icon: 'heart', title: 'Healthcare', text: 'Technology that helps care teams and patients stay connected.' },
-  { icon: 'bank', title: 'Banking & Finance', text: 'Secure digital experiences for a changing financial world.' },
-  { icon: 'graduation', title: 'Education', text: 'Connected learning tools for institutions and learners.' },
-  { icon: 'shopping', title: 'Retail', text: 'Better digital journeys for shoppers and retail teams.' },
-  { icon: 'factory', title: 'Manufacturing', text: 'Practical digital solutions for modern operations.' },
-  { icon: 'cpu', title: 'Technology', text: 'Scalable products that help technology businesses grow.' },
-]
-
-const projects = [
-  { tag: 'WEB APPLICATION', title: 'Business operations portal', text: 'A sample concept for bringing everyday business workflows into one clear workspace.', color: 'project-blue', icon: 'monitor' },
-  { tag: 'MOBILE EXPERIENCE', title: 'Connected care platform', text: 'A sample concept exploring more accessible, connected healthcare experiences.', color: 'project-cyan', icon: 'heart' },
-  { tag: 'CLOUD SOLUTION', title: 'Modern data foundation', text: 'A sample concept for a flexible cloud platform that can grow with a business.', color: 'project-navy', icon: 'layers' },
 ]
 
 function SectionHeading({ eyebrow, title, text, centered = false }) {
@@ -91,7 +80,7 @@ function CompanyIntro() {
           <SectionHeading eyebrow="A LITTLE ABOUT US" title={<>Technology should move<br className="desktop-break" /> your business forward.</>} />
           <p>Delfine India Technology partners with businesses to create practical, purposeful digital solutions. From the first conversation to the final details, we bring people and technology together to make progress feel possible.</p>
           <p>Whether you are building something new or improving what already works, we focus on understanding your needs and shaping a solution that fits.</p>
-          <a className="text-link" href="#contact">Learn More <Icon name="arrowUpRight" size={17} /></a>
+          <Link className="text-link" to="/about">Learn More <Icon name="arrowUpRight" size={17} /></Link>
         </div>
       </div>
     </section>
@@ -108,7 +97,7 @@ function Services() {
             <article className="service-card" key={service.title}>
               <div className="service-card-top"><span className="icon-tile"><Icon name={service.icon} /></span><span className="card-index">0{index + 1}</span></div>
               <h3>{service.title}</h3><p>{service.text}</p>
-              <a href="#contact" aria-label={`Discuss ${service.title}`}><Icon name="arrowUpRight" size={18} /></a>
+              <Link to="/contact" aria-label={`Discuss ${service.title}`}><Icon name="arrowUpRight" size={18} /></Link>
             </article>
           ))}
         </div>
@@ -123,7 +112,7 @@ function WhyChooseUs() {
       <div className="container why-layout">
         <div className="why-copy">
           <SectionHeading eyebrow="THE DELFINE DIFFERENCE" title={<>Good technology starts<br className="desktop-break" /> with good partnership.</>} text="We believe the best outcomes come from listening closely, working openly, and caring about the details." />
-          <a className="button button-primary" href="#contact">Let’s work together <Icon name="arrowUpRight" size={16} /></a>
+          <Link className="button button-primary" to="/contact">Let’s work together <Icon name="arrowUpRight" size={16} /></Link>
         </div>
         <div className="benefit-list">
           {benefits.map(([title, text], index) => (
@@ -202,18 +191,26 @@ function CallToAction() {
   )
 }
 
-function Contact() {
+function Contact({ showHeading = true }) {
+  const [formMessage, setFormMessage] = useState('')
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    setFormMessage('Thanks for your interest. This demo form does not send or store messages yet. Please contact us by phone or email.')
+  }
+
   return (
     <section className="contact-section section-pad" id="contact">
       <div className="container contact-layout">
-        <div className="contact-copy"><SectionHeading eyebrow="GET IN TOUCH" title="Let’s start a conversation." text="Share a little about your project or challenge. Our team will be glad to hear from you." /><div className="contact-detail"><span className="contact-detail-icon"><Icon name="compass" size={20} /></span><div><strong>Visit our office</strong><p>Office No. 105, 1st Floor, Krishnai Plaza, above Domino's Pizza, near Kakde City, Karve Nagar, Pune, Maharashtra 411052, India.</p></div></div><div className="contact-detail"><span className="contact-detail-icon"><Icon name="support" size={20} /></span><div><strong>Phone & email</strong><p><a href="#contact-form">[Phone number to be added]</a><br /><a href="#contact-form">[Email address to be added]</a></p></div></div></div>
-        <form className="contact-form" id="contact-form" onSubmit={(event) => event.preventDefault()}>
+        <div className="contact-copy">{showHeading && <SectionHeading eyebrow="GET IN TOUCH" title="Let’s start a conversation." text="Share a little about your project or challenge. Our team will be glad to hear from you." />}<div className="contact-detail"><span className="contact-detail-icon"><Icon name="compass" size={20} /></span><div><strong>Visit our office</strong><p><OfficeAddress /></p></div></div><div className="contact-detail"><span className="contact-detail-icon"><Icon name="support" size={20} /></span><div><strong>Phone & email</strong><p className="contact-methods"><ContactMethods /></p></div></div><BusinessHours /></div>
+        <form className="contact-form" id="contact-form" onSubmit={handleSubmit}>
           <div className="form-heading"><h3>Tell us about your project</h3><p>Fields marked with * are required.</p></div>
           <div className="form-row"><label>Name *<input autoComplete="name" name="name" placeholder="Your name" required /></label><label>Email *<input autoComplete="email" name="email" placeholder="you@company.com" required type="email" /></label></div>
           <div className="form-row"><label>Phone<input autoComplete="tel" name="phone" placeholder="Your phone number (optional)" type="tel" /></label><label>Subject *<input name="subject" placeholder="How can we help?" required /></label></div>
           <label>Message *<textarea name="message" placeholder="A few details about what you have in mind..." required rows="4" /></label>
           <button className="button button-primary form-submit" type="submit">Send Message <Icon name="arrowUpRight" size={16} /></button>
           <p className="form-note">Frontend demo only — your message is not sent or stored.</p>
+          <p className="form-feedback" role="status" aria-live="polite">{formMessage}</p>
         </form>
       </div>
     </section>
