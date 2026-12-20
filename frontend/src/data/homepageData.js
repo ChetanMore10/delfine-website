@@ -1,10 +1,16 @@
 const industries = [
-  { icon: 'heart', title: 'Healthcare', text: 'Technology that helps care teams and patients stay connected.' },
-  { icon: 'bank', title: 'Banking & Finance', text: 'Secure digital experiences for a changing financial world.' },
-  { icon: 'graduation', title: 'Education', text: 'Connected learning tools for institutions and learners.' },
-  { icon: 'shopping', title: 'Retail', text: 'Better digital journeys for shoppers and retail teams.' },
-  { icon: 'factory', title: 'Manufacturing', text: 'Practical digital solutions for modern operations.' },
-  { icon: 'cpu', title: 'Technology', text: 'Scalable products that help technology businesses grow.' },
+  { icon: 'heart', title: 'Healthcare & Medical', text: 'Digital solutions for healthcare teams, providers, and medical organizations.' },
+  { icon: 'bank', title: 'Banking & Finance', text: 'Technology solutions shaped around financial services and customer needs.' },
+  { icon: 'shopping', title: 'Retail', text: 'Digital experiences for retail operations and customer journeys.' },
+  { icon: 'briefcase', title: 'Insurance', text: 'Technology support for insurance services and business processes.' },
+  { icon: 'cpu', title: 'Automotive', text: 'Digital tools and services for automotive businesses and operations.' },
+  { icon: 'factory', title: 'Manufacturing', text: 'Practical technology solutions for modern manufacturing operations.' },
+  { icon: 'graduation', title: 'Education & EduTech', text: 'Connected learning experiences for education providers and learners.' },
+  { icon: 'globe', title: 'Telecom', text: 'Digital services and platforms for communications businesses.' },
+  { icon: 'compass', title: 'Travel & Hospitality', text: 'Technology that supports travel, hospitality, and guest experiences.' },
+  { icon: 'cpu', title: 'Energy & Utilities', text: 'Digital solutions for energy providers and utility operations.' },
+  { icon: 'layers', title: 'Logistics & Warehousing', text: 'Technology to support logistics, inventory, and warehouse workflows.' },
+  { icon: 'monitor', title: 'Technology', text: 'Scalable digital products and services for technology businesses.' },
 ]
 
 const projects = [

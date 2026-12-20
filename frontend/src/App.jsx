@@ -10,9 +10,9 @@ import Contact from './pages/Contact.jsx'
 import NotFound from './pages/NotFound.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 
-function App() {
+function PublicSite() {
   return (
-    <div className="min-h-screen bg-white text-ink antialiased">
+    <div className="min-h-screen bg-white text-ink antialiased" id="top">
       <ScrollToTop />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
@@ -29,6 +29,14 @@ function App() {
       </main>
       <Footer />
     </div>
+  )
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/*" element={<PublicSite />} />
+    </Routes>
   )
 }
 

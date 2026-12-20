@@ -1,37 +1,40 @@
 # Delfine India Technology Website
 
-A dynamic and responsive company website for Delfine India Technology, built using React.js, Java Spring Boot, and MySQL.
+A responsive company website for Delfine India Technology, built with React. The contact form uses Google Apps Script to save inquiries in Google Sheets.
 
 ## Technology Stack
 
-- Frontend: React.js, JavaScript, HTML, CSS
-- Backend: Java, Spring Boot, REST APIs
-- Database: MySQL
-- ORM: Hibernate, Spring Data JPA
-- Security: Spring Security, JWT
-- Version Control: Git and GitHub
-- Containerization: Docker
-- CI/CD: GitHub Actions
+- Frontend: React, JavaScript, HTML, CSS
+- Form handling: Google Apps Script
+- Data storage: Google Sheets
 
-## Project Modules
+## Website Pages
 
 - Home
-- About Us
+- About
 - Services
-- Projects / Portfolio
-- Testimonials
-- Contact Us
-- Admin Dashboard
-- Authentication and Authorization
+- Industries
+- Projects
+- Contact
 
 ## Project Structure
 
 ```text
 DelfineWebsite/
-├── frontend/
-├── backend/
-├── database/
-├── docker/
+├── .github/
 ├── docs/
+├── frontend/
+├── google-apps-script/
 ├── README.md
 └── .gitignore
+```
+
+See [docs/contact-form-google-apps-script.md](docs/contact-form-google-apps-script.md) for spreadsheet setup, Apps Script deployment, and frontend configuration.
+
+## Run the frontend locally
+
+```bash
+cd frontend
+npm install
+npm run dev
+```

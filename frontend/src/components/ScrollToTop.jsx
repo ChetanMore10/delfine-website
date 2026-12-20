@@ -6,7 +6,8 @@ function ScrollToTop() {
 
   useEffect(() => {
     if (hash) {
-      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView()
+      const targetId = decodeURIComponent(hash.slice(1))
+      document.getElementById(targetId)?.scrollIntoView({ block: 'start' })
       return
     }
 

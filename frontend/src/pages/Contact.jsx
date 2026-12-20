@@ -8,9 +8,9 @@ function Contact() {
   return (
     <>
       <PageHero
-        eyebrow="CONTACT DELFINE"
-        title="Let’s start a conversation."
-        description="Share a little about your project or challenge. Our team will be glad to hear from you."
+        eyebrow="HELP & SUPPORT"
+        title="How can we help?"
+        description="Technology can be complex. Tell us what you need help with, ask about our services, or share a project idea. Contact our team through the form, email, or phone."
       />
       <ContactSection showHeading={false} />
       <section className="page-location-section">

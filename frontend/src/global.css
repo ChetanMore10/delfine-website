@@ -53,6 +53,7 @@
   .site-header { @apply sticky [z-index:20] [top:0] [border-bottom:1px_solid_#e8edf2] bg-white; }
   .navbar { @apply [min-height:78px] flex items-center justify-between [gap:36px]; }
   .brand { @apply inline-flex [flex:0_0_auto] items-center [color:inherit] no-underline; }
+  .brand-logo { @apply block [width:150px] [height:auto]; }
   .brand-wordmark { @apply flex flex-col items-start [gap:4px] whitespace-nowrap; }
   .brand-word { @apply [color:#102c4d] [font-family:'Manrope',_'DM_Sans',_sans-serif] [font-size:23px] font-extrabold [letter-spacing:-1.15px] [line-height:1]; }
   .brand-subtitle { @apply [color:#1683bb] [font-size:8px] [font-weight:750] [letter-spacing:2.45px] [line-height:1.3]; }
@@ -224,13 +225,6 @@
   .contact-address-line { @apply block; }
   .contact-info-link:hover { @apply [color:#70d2ef] [text-decoration:underline] [text-underline-offset:3px]; }
   .contact-detail .contact-info-link:hover { @apply [color:#1479b8]; }
-  .business-hours { @apply [margin-top:27px] [padding:18px] [border:1px_solid_#e5ebf0] [border-radius:5px] [background:#f8fafc]; }
-  .business-hours h3 { @apply [margin:0_0_10px] [color:#17314c] [font-size:13px]; }
-  .business-hours dl { @apply grid [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:0_18px] m-0; }
-  .business-hours-row { @apply flex items-baseline justify-between [gap:10px] [padding:6px_0] [border-bottom:1px_solid_#e8edf1] [color:#5e7083] [font-size:10px]; }
-  .business-hours-row dt, .business-hours-row dd { @apply m-0; }
-  .business-hours-row dd { @apply [color:#17314c] font-semibold whitespace-nowrap; }
-  .business-hours-row dd.closed { @apply [color:#738194] font-medium; }
   .contact-form { @apply [padding:30px] [border:1px_solid_#e5ebf0] [border-radius:6px] bg-white [box-shadow:0_15px_45px_#243d5410]; }
   .form-heading { @apply [margin-bottom:23px]; }
   .form-heading h3 { @apply [margin:0_0_6px] [color:#17314c] [font-size:19px] [letter-spacing:-.4px]; }
@@ -239,6 +233,8 @@
   .form-row { @apply grid [grid-template-columns:1fr_1fr] [gap:15px] [margin-bottom:15px]; }
   .contact-form input, .contact-form textarea { @apply w-full [margin-top:7px] [padding:12px_13px] [border:1px_solid_#dfe6eb] [border-radius:4px] [outline:none] [background:#fbfcfd] [color:#17314c] [font:inherit] [font-size:13px] [transition:border-color_.18s_ease,_box-shadow_.18s_ease]; }
   .contact-form textarea { @apply [min-height:102px] [resize:vertical]; }
+  .contact-honeypot, .contact-response-frame { @apply absolute [left:-10000px] [width:1px] [height:1px] overflow-hidden; }
+  .contact-response-frame { @apply [border:0]; }
   .contact-form input::placeholder, .contact-form textarea::placeholder { @apply [color:#a0aab5]; }
   .contact-form input:focus, .contact-form textarea:focus { @apply [border-color:#3194c5] [box-shadow:0_0_0_3px_#1387bc1a]; }
   .contact-form > label { @apply [margin-bottom:17px]; }
@@ -301,9 +297,9 @@
     .container { @apply [width:calc(100%_-_38px)]; }
     .section-pad { @apply [padding:56px_0]; }
     .section-heading h2 { @apply [font-size:clamp(29px,_8vw,_34px)] [letter-spacing:-1.1px]; }
-    .business-hours dl { @apply [grid-template-columns:1fr]; }
     .site-header { @apply sticky; }
     .navbar { @apply [min-height:68px]; }
+    .brand-logo { @apply [width:138px]; }
     .brand-word { @apply [font-size:21px]; }
     .brand-subtitle { @apply [font-size:7px] [letter-spacing:2.15px]; }
     .nav-content { @apply [padding-inline:19px]; }

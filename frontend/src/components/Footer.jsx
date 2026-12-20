@@ -4,7 +4,14 @@ import { ContactMethods, OfficeAddress } from './ContactDetails.jsx'
 import { Link } from 'react-router-dom'
 import { MAPS_DIRECTIONS_URL } from '../data/contactInfo.js'
 
-const serviceLinks = ['Software Development', 'Web Applications', 'Mobile Applications', 'Cloud Solutions']
+const serviceLinks = [
+  'Software Development',
+  'Web & App Development',
+  'Digital Marketing & SEO',
+  'Mobile App Development',
+  'Agile and DevOps',
+  'Cloud Solutions',
+]
 const pageLinks = [
   ['About us', '/about'],
   ['Services', '/services'],
@@ -24,10 +31,10 @@ function Footer() {
           <small className="social-note">Social profile links to be confirmed.</small>
         </div>
         <div className="footer-column"><h3>Explore</h3>{pageLinks.map(([label, path]) => <Link to={path} key={path}>{label}</Link>)}</div>
-        <div className="footer-column"><h3>Services</h3>{serviceLinks.map((item) => <Link to="/services" key={item}>{item}</Link>)}<Link to="/services">IT Consulting</Link><Link to="/services">Digital Transformation</Link></div>
+        <div className="footer-column"><h3>Services</h3>{serviceLinks.map((item) => <Link to="/services" key={item}>{item}</Link>)}</div>
         <div className="footer-column footer-contact"><h3>Find us</h3><p><OfficeAddress /></p><ContactMethods /><a className="footer-map-link" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noreferrer">Get Directions <Icon name="arrowUpRight" size={14} /></a></div>
       </div>
-      <div className="container footer-bottom"><span>© {new Date().getFullYear()} Delfine India Technology. All rights reserved.</span><Link to="/">Back to top ↑</Link></div>
+      <div className="container footer-bottom"><span>© {new Date().getFullYear()} Delfine India Technology. All rights reserved.</span><Link to="/#top">Back to top ↑</Link></div>
     </footer>
   )
 }
